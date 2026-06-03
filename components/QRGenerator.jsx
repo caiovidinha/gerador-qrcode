@@ -126,7 +126,7 @@ export default function QRGenerator() {
   const activeColor = COLORS[colorKey]
 
   return (
-    <div className="min-h-screen bg-[#f5f5f5] flex flex-col items-center justify-center p-6">
+    <div className="min-h-screen bg-[#f5f5f5] flex flex-col items-center justify-center p-3 sm:p-6">
 
       {/* Header */}
       <div className="flex flex-col items-center gap-2 mb-8">
@@ -142,7 +142,7 @@ export default function QRGenerator() {
       </div>
 
       {/* Card */}
-      <div className="w-full max-w-md bg-white shadow-lg border border-gray-200 p-8">
+      <div className="w-full max-w-md bg-white shadow-lg border border-gray-200 p-4 sm:p-8">
 
         {/* Input */}
         <div className="flex flex-col gap-4">
@@ -165,12 +165,12 @@ export default function QRGenerator() {
           {/* Color picker */}
           <div>
             <p className="text-sm font-medium text-gray-700 mb-1.5">Cor do QR Code</p>
-            <div className="flex gap-2">
+            <div className="grid grid-cols-3 gap-2">
               {Object.entries(COLORS).map(([key, c]) => (
                 <button
                   key={key}
                   onClick={() => setColorKey(key)}
-                  className="flex items-center gap-2 flex-1 border px-3 py-2 text-sm font-medium transition cursor-pointer"
+                  className="flex items-center justify-center gap-1.5 border px-2 py-2 text-xs sm:text-sm font-medium transition cursor-pointer whitespace-nowrap w-full"
                   style={{
                     borderColor: colorKey === key ? (key === 'branco' ? '#9c0004' : c.main) : '#d1d5db',
                     color: colorKey === key ? (key === 'branco' ? '#374151' : c.main) : '#374151',
@@ -211,10 +211,10 @@ export default function QRGenerator() {
         {/* QR Preview */}
         <div className="mt-8 flex flex-col items-center gap-6">
           <div
-            className="border border-gray-200 p-3"
+            className="border border-gray-200 p-3 w-full max-w-[320px]"
             style={{ lineHeight: 0, opacity: ready ? 1 : 0, transition: 'opacity 0.3s', backgroundColor: activeColor.bg }}
           >
-            <div ref={qrRef} />
+            <div ref={qrRef} className="qr-container" />
           </div>
 
           {/* Download buttons */}
